@@ -1,4 +1,13 @@
-# [vonxai inc.](https://www.vonxai.co.jp/)
+<p align="center">
+  <a href="https://www.vonxai.co.jp/"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="./liquid-glass.svg#still">
+    <img src="./liquid-glass.svg" width="100%" alt="vonxai 公式サイトへ">
+  </picture></a>
+</p>
 
-<img src="https://assets.vonxai.co.jp/logo.svg" height="200px" />
+<h1 align="center">vonxai inc.</h1>
 
+<p align="center">
+  AI導入・業務自動化・内製開発を支援します。<br>
+  <a href="https://www.vonxai.co.jp/">www.vonxai.co.jp</a>
+</p>

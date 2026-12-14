@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="900" height="298" viewBox="0 0 900 298" role="img" aria-labelledby="title">
+  <title id="title">vonxai — Liquid Glass</title>
+  <!-- The README selects #still when reduced motion is requested. -->
+  <view id="still" viewBox="0 0 900 298"/>
+  <style>
+    #refraction { filter: url(#glass); }
+    #still:target ~ g #refraction { filter: none; }
+    @media (prefers-reduced-motion: reduce) {
+      #refraction { filter: none; }
+    }
+  </style>
+  <defs>
+    <radialGradient id="lens" cx=".5" cy=".5" r=".5" fx=".45" fy=".38">
+      <stop stop-color="#fff" stop-opacity=".86"/>
+      <stop offset=".72" stop-color="#f6f6f6" stop-opacity=".85"/>
+      <stop offset=".88" stop-color="#ddd" stop-opacity=".78"/>
+      <stop offset=".94" stop-color="#aaa" stop-opacity=".68"/>
+      <stop offset=".985" stop-color="#fdfdfd"/>
+      <stop offset="1" stop-color="#ccc"/>
+    </radialGradient>
+    <linearGradient id="rim" x2=".72" y2="1">
+      <stop stop-color="#bdbdbd"/>
+      <stop offset=".28" stop-color="#fff"/>
+      <stop offset=".6" stop-color="#aaa"/>
+      <stop offset=".9" stop-color="#fff"/>
+      <stop offset="1" stop-color="#bbb"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <clipPath id="aperture">
+      <circle cx="450" cy="149" r="103"/>
+    </clipPath>
+
+    <!-- The mark bends and the white reflection travels over the same surface. -->
+    <filter id="glass" filterUnits="userSpaceOnUse" x="342" y="41" width="216" height="216"
+            color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".009" numOctaves="2" seed="5"/>
+      <feGaussianBlur stdDeviation="3" result="surface"/>
+      <feDisplacementMap in="SourceGraphic" in2="surface" scale="3"
+                         xChannelSelector="R" yChannelSelector="G" result="refracted">
+        <animate attributeName="scale" values="3;12;3" dur="8s" repeatCount="indefinite"
+                 calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/>
+      </feDisplacementMap>
+      <feSpecularLighting in="surface" surfaceScale="4" specularConstant=".47"
+                          specularExponent="38" lighting-color="white" result="glint">
+        <fePointLight x="360" y="112" z="90">
+          <animate attributeName="x" values="360;540;360" dur="8s" repeatCount="indefinite"
+                   calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/>
+        </fePointLight>
+      </feSpecularLighting>
+      <feBlend in="glint" in2="refracted" mode="screen"/>
+      <feGaussianBlur stdDeviation=".72"/>
+    </filter>
+  </defs>
+
+  <circle cx="450" cy="158" r="99" opacity=".12" filter="url(#shadow)"/>
+  <circle cx="450" cy="149" r="103" fill="url(#lens)"/>
+  <g clip-path="url(#aperture)">
+    <g id="refraction">
+      <!-- The official vonxai mark, in its original 200 × 200 coordinates. -->
+      <g transform="translate(400 99) scale(.5)" fill="none" stroke="#111"
+         stroke-width="25" stroke-linecap="square" stroke-miterlimit="10">
+        <path d="M20 100H180 M33.75 30.91L100 86.5 166.25 30.91 M66.22 172L100 113.5 133.78 172"/>
+      </g>
+    </g>
+  </g>
+  <circle cx="450" cy="149" r="103" stroke="url(#rim)" stroke-width="1.5" fill="none"/>
+  <path d="M358 116 A98 98 0 0 1 428 53 M502 232 A98 98 0 0 0 542 182"
+        fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
