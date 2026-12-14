@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="900" height="298" viewBox="0 0 900 298" role="img" aria-labelledby="title">
+  <title id="title">vonxai — Liquid Glass</title>
+  <!-- The README selects #still when reduced motion is requested. -->
+  <view id="still" viewBox="0 0 900 298"/>
+  <style>
+    #refraction { filter: url(#glass); }
+    #still:target ~ g #refraction { filter: none; }
+    @media (prefers-reduced-motion: reduce) {
+      #refraction { filter: none; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#e2eaf3"/>
+      <stop offset="1" stop-color="#f8fafc"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse" x="18" y="5">
+      <path d="M0 36V0H36" stroke="#728ca9" stroke-opacity=".25" fill="none"/>
+    </pattern>
+
+    <!-- Draw a single contour; repeat it to make the optical test pattern. -->
+    <path id="curve" d="M-20 172 C165 172 196 -3 368 111 S632 263 736 153 S865 59 920 62"/>
+    <g id="bundle">
+      <use xlink:href="#curve"/>
+      <use xlink:href="#curve" y="5"/>
+      <use xlink:href="#curve" y="10"/>
+      <use xlink:href="#curve" y="15"/>
+      <use xlink:href="#curve" y="20"/>
+    </g>
+    <g id="field" fill="none" stroke="currentColor" stroke-width=".9">
+      <use xlink:href="#bundle" y="-50"/>
+      <use xlink:href="#bundle" y="-25"/>
+      <use xlink:href="#bundle"/>
+      <use xlink:href="#bundle" y="25"/>
+      <use xlink:href="#bundle" y="50"/>
+    </g>
+
+    <radialGradient id="lens" cx=".35" cy=".24" r=".84">
+      <stop stop-color="#fff"/>
+      <stop offset=".64" stop-color="#accce4"/>
+      <stop offset=".9" stop-color="#81a7cd"/>
+      <stop offset="1" stop-color="#edf8ff"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2=".63" y2="1">
+      <stop stop-color="white"/>
+      <stop offset=".38" stop-color="#fff" stop-opacity=".85"/>
+      <stop offset=".65" stop-color="#69819d" stop-opacity=".4"/>
+      <stop offset="1" stop-color="white"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+    <clipPath id="aperture">
+      <circle cx="450" cy="149" r="115"/>
+    </clipPath>
+
+    <!-- Only the glass is filtered. Both refraction and light use the same height map. -->
+    <filter id="glass" filterUnits="userSpaceOnUse" x="330" y="29" width="240" height="240"
+            color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="2" seed="5" result="noise">
+        <animate attributeName="baseFrequency" values=".011;.015;.011" dur="6s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feGaussianBlur in="noise" stdDeviation="2" result="surface"/>
+      <feDisplacementMap in="SourceGraphic" in2="surface" scale="18"
+                         xChannelSelector="R" yChannelSelector="G" result="refracted"/>
+      <feSpecularLighting in="surface" surfaceScale="5" specularConstant="1.05"
+                          specularExponent="28" lighting-color="#ff0000" result="glint">
+        <animate attributeName="lighting-color" dur="4s" repeatCount="indefinite"
+                 values="#ff0000;#ffff00;#00ff00;#00ffff;#0000ff;#ff00ff;#ff0000"/>
+        <fePointLight x="300" y="104" z="90">
+          <animate attributeName="x" values="300;600;300;600;300" dur="6s" repeatCount="indefinite"/>
+        </fePointLight>
+      </feSpecularLighting>
+      <feBlend in="glint" in2="refracted" mode="screen"/>
+      <feGaussianBlur stdDeviation=".65"/>
+    </filter>
+  </defs>
+
+  <rect width="900" height="298" fill="url(#paper)"/>
+  <rect width="900" height="298" fill="url(#grid)"/>
+  <use xlink:href="#field" color="#466580" opacity=".4"/>
+  <circle cx="450" cy="161" r="112" fill="#243b61" opacity=".32" filter="url(#shadow)"/>
+
+  <g clip-path="url(#aperture)">
+    <circle cx="450" cy="149" r="115" fill="url(#lens)"/>
+    <g id="refraction">
+      <rect x="330" y="29" width="240" height="240" fill="url(#lens)"/>
+      <use xlink:href="#field" color="#316a9c" opacity=".52"
+           transform="translate(450 149) scale(1.42) translate(-450 -149)"/>
+      <!-- vonxai emblem, drawn from the corporate logo's 200×200 geometry. -->
+      <g transform="translate(396 95) scale(.54)" fill="none" stroke="#11233d"
+         stroke-width="25" stroke-linecap="square" stroke-miterlimit="10">
+        <path d="M20 100H180 M33.75 30.91L100 86.5 166.25 30.91 M66.22 172L100 113.5 133.78 172"/>
+      </g>
+    </g>
+  </g>
+  <circle cx="450" cy="149" r="114" stroke="url(#rim)" stroke-width="3" fill="none"/>
+  <path d="M356 98A107 107 0 0 1 458 42 M499 244A107 107 0 0 0 547 194"
+        fill="none" stroke="white" stroke-opacity=".78" stroke-width="3" stroke-linecap="round"/>
+</svg>

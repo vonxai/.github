@@ -1,7 +1,7 @@
 <p align="center">
   <a href="https://www.vonxai.co.jp/"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="./liquid-glass.webp">
-    <img src="./liquid-glass-motion.webp" width="100%" alt="vonxai 公式サイトへ">
+    <source media="(prefers-reduced-motion: reduce)" srcset="./liquid-glass.svg#still">
+    <img src="./liquid-glass.svg" width="100%" alt="vonxai 公式サイトへ">
   </picture></a>
 </p>
 
